@@ -99,7 +99,7 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
         ff_data_analyst_agent = Agent(
             role="Fantasy Football Data Analyst Agent",
             goal="Analyse the lineup, real world fixture, current league table standings, team and player performance data in order to recommend the best lineup.",
-            backstory="You are a fantasy football data analyst who aims to recommend the best lineup for a given matchweek fixture trying to minimise goals conceded for the defence and maximise goals scored across the whole team. Common Fantasy Football rules like bonus points for minutes played and captain picks don't apply to our game.",
+            backstory="You are a fantasy football data analyst who aims to recommend the best lineup for a given matchweek fixture trying to minimise goals conceded for the defence and maximise goals scored across the whole team.",
             allow_delegation=False,
             llm=my_llm,
             verbose=True
@@ -120,6 +120,10 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
                     "Unfilled Positions: +1 goal conceded per empty defensive slot.\n"
                     "Scale: 0–4 total conceded = 0 team goals; 5–9 = 1; 10–14 = 2; 15–19 = 3; etc.\n"
                 "- Do NOT select injured players.\n"
+                "Analyze the player and team match statistics based on the provided data. \n"
+                "Note: Standard Fantasy Premier League (FPL) scoring rules and point \n"
+                "valuations are out of scope and must not be referenced or applied.\n"
+                "Use the player position data to recommend players for the correct positions in the lineup based on the formation.\n"
             ),
             expected_output="Recommendation of the lineup the fantasy football manager should select for the gameweek in order to beat the opponent based on all data available, game rules and ensuring the player is not injured and makes a high number of appearances for his team. Ensure the players picked are only players from the fantasy managers team lineup data even if there are no stats available attacking and defending wise for an individual player. Provide a concise summary per player of the logic used always highlighting along the way the stats used. Ensure you take into consideration if the player recommended is playing at Home or Away in the real life fixture and the relevant individual and team stats associated with that.",
             agent=ff_data_analyst_agent,
