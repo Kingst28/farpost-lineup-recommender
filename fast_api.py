@@ -123,6 +123,12 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
                 "Analyze the player and team match statistics based on the provided data. \n"
                 "Note: Standard Fantasy Premier League (FPL) scoring rules and point \n"
                 "valuations are out of scope and must not be referenced or applied.\n"
+                "Select a starting lineup based strictly on the provided player dataset: "HOME SQUAD".\n\n"
+                "STRICT POSITIONAL RULE:\n"
+                "- Every player has an explicit 'position' field in the dataset (e.g., GK, DEF, MID, FWD).\n"
+                "- You MUST assign each player ONLY to a lineup slot that matches their exact 'position' value in the data.\n"
+                "- Ignore your own football knowledge about where a player plays in real life. "
+                "If the dataset lists a player as 'MID', they can ONLY be recommended as a 'MID'."
             ),
             expected_output="Recommendation of the lineup the fantasy football manager should select for the gameweek in order to beat the opponent based on all data available, game rules and ensuring the player is not injured and makes a high number of appearances for his team. Ensure the players picked are only players from the fantasy managers team lineup data even if there are no stats available attacking and defending wise for an individual player. Use the position data to recommend players for the right position in the team. Provide a concise summary per player of the logic used always highlighting along the way the stats used. Ensure you take into consideration if the player recommended is playing at Home or Away in the real life fixture and the relevant individual and team stats associated with that.",
             agent=ff_data_analyst_agent,
