@@ -107,8 +107,8 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
 
         analyse_data = Task(
             description=(
-                f"Below is the complete dataset containing squad, fixtures, stats, standings and injuries. \n\n"
-                f"{raw_data}\n\n"
+                f"Below is the complete dataset containing squad, fixtures, stats, standings and injuries.\n"
+                f"{raw_data}\n"
                 "INSTRUCTIONS:\n"
                 "1. Analyse the lineup, real world fixture, league table, player and team attacking and defending stats.\n"
                 "2. Use the rules of the fantasy football game:\n"
@@ -119,10 +119,10 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
                     "Minutes Played: Any fielded defensive player (even 1 minute) incurs all goals conceded by their real-life team during that match.\n"
                     "Unfilled Positions: +1 goal conceded per empty defensive slot.\n"
                     "Scale: 0–4 total conceded = 0 team goals; 5–9 = 1; 10–14 = 2; 15–19 = 3; etc.\n"
-                "3. Analyze the player and team match statistics based on the provided data. \n"
+                "3. Analyze the player and team match statistics based on the provided data.\n"
                     "Note: Standard Fantasy Premier League (FPL) scoring rules and point \n"
                     "valuations are out of scope and must not be referenced or applied.\n"
-                "4. Select a starting lineup based strictly on the provided player dataset: "HOME SQUAD".\n\n"
+                "4. Select a starting lineup based strictly on the provided player dataset: HOME SQUAD.\n"
                     "STRICT POSITIONAL RULE:\n"
                     "- Every player has an explicit 'position' field in the dataset (e.g., Goalkeeper, Defender, Midfielder, Striker).\n"
                     "- You MUST assign each player ONLY to a lineup slot that matches their exact 'position' value in the data.\n"
