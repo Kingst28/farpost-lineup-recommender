@@ -22,7 +22,8 @@ GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY')
 my_llm = LLM(
     model='gemini/gemini-3.5-flash-lite',
     api_key=GEMINI_API_KEY,
-    base_url="https://generativelanguage.googleapis.com"
+    base_url="https://generativelanguage.googleapis.com",
+    reasoning_effort="low"
 )
 
 connector = Connector()
