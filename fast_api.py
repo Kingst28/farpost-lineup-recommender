@@ -23,7 +23,7 @@ my_llm = LLM(
     model='gemini/gemini-3.5-flash-lite',
     api_key=GEMINI_API_KEY,
     base_url="https://generativelanguage.googleapis.com",
-    reasoning_effort="low"
+    reasoning_effort="medium"
 )
 
 connector = Connector()
