@@ -125,7 +125,7 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
                     "valuations are out of scope and must not be referenced or applied.\n"
                 "4. Do NOT select injured players.\n"
             ),
-            expected_output="Recommendation of the lineup the fantasy football manager should select for the gameweek in order to beat the opponent based on all data available, game rules and ensuring the player is not injured and makes a high number of appearances for his team. Ensure you take into consideration if the player recommended is playing at Home or Away in the real life fixture and the relevant individual, team and opponent stats associated with that. Provide a concise summary per player of the logic used.",
+            expected_output="Recommendation of the lineup the fantasy football manager should select for the gameweek in order to beat the opponent based on all data available, game rules and ensuring the player is not injured and makes a high number of appearances for his team. Ensure you take into consideration if the player recommended is playing at Home or Away in the real life fixture and present the relevant individual, team and opponent stats associated with that. Provide a concise summary per player of the logic used for selection",
             agent=ff_data_analyst_agent,
         )
 
