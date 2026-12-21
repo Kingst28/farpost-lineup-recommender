@@ -99,7 +99,7 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
         # Step 2: Define ONLY the Analyst Agent
         ff_data_analyst_agent = Agent(
             role="Fantasy Football Data Analyst Agent",
-            goal="Analyse the lineup, real world fixture, current league table standings, team and player performance data in order to recommend the best lineup.",
+            goal="Analyse the squad, real world fixture, current league table standings, team and player performance data in order to recommend the best lineup.",
             backstory="You are a fantasy football data analyst who aims to recommend the best lineup for a given matchweek fixture trying to minimise goals conceded for the defence and maximise goals scored across the whole team.",
             allow_delegation=False,
             llm=my_llm,
@@ -121,17 +121,11 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
                     "Unfilled Positions: +1 goal conceded per empty defensive slot.\n"
                     "Scale: 0–4 total conceded = 0 team goals; 5–9 = 1; 10–14 = 2; 15–19 = 3; etc.\n"
                 "3. Analyze the player and team match statistics based on the provided data.\n"
-                    "Note: Standard Fantasy Premier League (FPL) scoring rules and point \n"
+                    "Note: Standard Fantasy Premier League (FPL) scoring rules, captaincy rules and point \n"
                     "valuations are out of scope and must not be referenced or applied.\n"
-                "4. Select a starting lineup based strictly on the provided player dataset: HOME SQUAD disregard other player position data found in PLAYER ATTACKING STATS.\n"
-                    "STRICT POSITIONAL RULE:\n"
-                    "- Every player has an explicit 'position' field in the HOME SQUAD dataset (e.g., Goalkeeper, Defender, Midfielder, Striker).\n"
-                    "- You MUST assign each player ONLY to a lineup slot that matches their exact 'position' value in the data.\n"
-                    "- Ignore your own football knowledge about where a player plays in real life.\n"
-                    "If the dataset lists a player as 'Midfielder', they can ONLY be recommended as a 'Midfielder'.\n"
-                "5. Do NOT select injured players.\n"
+                "4. Do NOT select injured players.\n"
             ),
-            expected_output="Recommendation of the lineup the fantasy football manager should select for the gameweek in order to beat the opponent based on all data available, game rules and ensuring the player is not injured and makes a high number of appearances for his team. Ensure the players picked are only players from the fantasy managers team lineup data even if there are no stats available attacking and defending wise for an individual player. Provide a concise summary per player of the logic used. Ensure you take into consideration if the player recommended is playing at Home or Away in the real life fixture and the relevant individual and team stats associated with that.",
+            expected_output="Recommendation of the lineup the fantasy football manager should select for the gameweek in order to beat the opponent based on all data available, game rules and ensuring the player is not injured and makes a high number of appearances for his team. Ensure the players picked are only players from the fantasy managers HOME SQUAD lineup data even if there are no stats available for an individual player. Provide a concise summary per player of the logic used. Ensure you take into consideration if the player recommended is playing at Home or Away in the real life fixture and the relevant individual and team/opponent stats associated with that.",
             agent=ff_data_analyst_agent,
         )
 
