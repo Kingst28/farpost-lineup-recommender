@@ -111,7 +111,7 @@ def execute_crew_workflow(user_id: str, callback_url: str, matchday: str, team_n
                 f"Below is the complete dataset containing squad, fixtures, stats, standings and injuries.\n"
                 f"{raw_data}\n"
                 "INSTRUCTIONS:\n"
-                "1. Analyse the lineup, real world fixture, league table, player and team attacking and defending stats.\n"
+                "1. Analyse the squad, real world fixture, league table, player and team attacking and defending stats.\n"
                 "2. Use the rules of the fantasy football game:\n"
                     "1. Total Goals Scored\n"
                     "Eligibility: Sum of all goals scored by players in the starting XI.\n"
